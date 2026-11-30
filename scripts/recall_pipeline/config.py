@@ -66,7 +66,8 @@ OPENAI_TEMPERATURE = os.getenv("OPENAI_TEMPERATURE")                    # leave 
 
 _DEFAULT_MODEL = {"azure": AZURE_OPENAI_DEPLOYMENT, "openai": OPENAI_MODEL, "gemini": GEMINI_MODEL}
 MODEL = os.getenv("RECALL_MODEL", _DEFAULT_MODEL.get(PROVIDER, GEMINI_MODEL))
-MAX_OUTPUT_TOKENS = int(os.getenv("RECALL_MAX_OUTPUT_TOKENS", "16384"))
+MAX_OUTPUT_TOKENS = int(os.getenv("RECALL_MAX_OUTPUT_TOKENS", "32768"))  # medium effort on long transcripts exceeds 16k
+REQUEST_TIMEOUT_S = float(os.getenv("RECALL_TIMEOUT_S", "480"))          # per-call HTTP timeout; a hung call then retries
 
 # ---- concurrency / retries --------------------------------------------
 WORKERS = int(os.getenv("RECALL_WORKERS", "8"))

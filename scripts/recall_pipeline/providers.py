@@ -224,7 +224,7 @@ class OpenAIProvider(_OpenAICompatProvider):
         self.use_cache = use_cache
         self.reasoning_effort = config.OPENAI_REASONING_EFFORT
         self.temperature = config.OPENAI_TEMPERATURE
-        self._client = OpenAI(api_key=key, base_url=config.OPENAI_BASE_URL or None, max_retries=0)
+        self._client = OpenAI(api_key=key, base_url=config.OPENAI_BASE_URL or None, max_retries=0, timeout=config.REQUEST_TIMEOUT_S)
         log.info("OpenAI client: %s, model %s", config.OPENAI_BASE_URL or "api.openai.com", model)
 
 
@@ -246,13 +246,13 @@ class AzureProvider(_OpenAICompatProvider):
             # The v1 API takes no api-version; use the plain OpenAI client with a base_url.
             from openai import OpenAI
             base_url = endpoint.split("/openai/v1")[0] + "/openai/v1/"
-            self._client = OpenAI(api_key=key, base_url=base_url, max_retries=0)
+            self._client = OpenAI(api_key=key, base_url=base_url, max_retries=0, timeout=config.REQUEST_TIMEOUT_S)
             self.endpoint_style = "v1"
         else:
             # Classic form: https://<resource>.openai.azure.com (+ api-version query parameter)
             from openai import AzureOpenAI
             self._client = AzureOpenAI(api_key=key, azure_endpoint=endpoint,
-                                       api_version=config.AZURE_OPENAI_API_VERSION, max_retries=0)
+                                       api_version=config.AZURE_OPENAI_API_VERSION, max_retries=0, timeout=config.REQUEST_TIMEOUT_S)
             self.endpoint_style = "classic"
         log.info("Azure OpenAI client: %s endpoint, deployment %s", self.endpoint_style, model)
 

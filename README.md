@@ -67,6 +67,6 @@ python scripts/run_pipeline.py status
 python scripts/run_pipeline.py export --excel                                             # CSVs + per-session .xlsx in model_output/
 ```
 
-Other knobs via `.env`: `RECALL_WORKERS`, `RECALL_RPM`, `RECALL_RUN_TAG`, `RECALL_MAX_OUTPUT_TOKENS`.
+Other knobs via `.env`: `RECALL_WORKERS`, `RECALL_RPM`, `RECALL_RUN_TAG`, `RECALL_MAX_OUTPUT_TOKENS` (default 32768), `RECALL_TIMEOUT_S` (default 480).
 
 Outputs in `model_output/`: `<run>_scoring_long.csv` (per participant x slideshow: a participant-response row, one row per event in the column layout from the scoring prompt, a TOTAL row), `<run>_summary.csv` (totals per participant x slideshow plus a session total), `<run>_run_stats.csv` (provider, tokens, cached tokens, latency, attempts, flags per job, for the parallelism write-up), and optionally `<run>_session{N}.xlsx`.
